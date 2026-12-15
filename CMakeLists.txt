@@ -56,6 +56,23 @@ set(ACADOS_SOURCE_BUILD_DIR ${CMAKE_BINARY_DIR}/acados_vendor_ros2-prefix/src/ac
 # Source files
 set(ACADOS_PYTHON_INTERFACE_PATH none) # Python package after install, set below if package built
 
+# ament_cmake_python before 2.8 has no DEPENDS and creates the egg target at call time
+macro(install_acados_template_after_vendor_build)
+  if(ament_cmake_python_VERSION VERSION_LESS 2.8)
+    ament_python_install_package(
+      acados_template
+      PACKAGE_DIR ${ACADOS_PYTHON_INTERFACE_PCK_DIR}
+    )
+    add_dependencies(ament_cmake_python_build_acados_template_egg acados_vendor_ros2)
+  else()
+    ament_python_install_package(
+      acados_template
+      PACKAGE_DIR ${ACADOS_PYTHON_INTERFACE_PCK_DIR}
+      DEPENDS acados_vendor_ros2
+    )
+  endif()
+endmacro()
+
 if(${BUILD_ACADOS_TEMPLATE})
   set(ACADOS_PYTHON_INTERFACE_PCK_DIR "${ACADOS_SOURCE_BUILD_DIR}/interfaces/acados_template/acados_template")
 
@@ -71,11 +88,7 @@ if(${BUILD_ACADOS_TEMPLATE})
     message(STATUS "${ACADOS_SOURCE_BUILD_DIR} already exists")
   endif()
 
-  ament_python_install_package(
-    acados_template
-    PACKAGE_DIR ${ACADOS_PYTHON_INTERFACE_PCK_DIR}
-    DEPENDS acados_vendor_ros2
-  )
+  install_acados_template_after_vendor_build()
   set(ACADOS_PYTHON_INTERFACE_PATH ${CMAKE_INSTALL_PREFIX}/${PYTHON_INSTALL_DIR}/acados_template) # Python package after install
   message(
     STATUS
