@@ -56,7 +56,8 @@ set(ACADOS_SOURCE_BUILD_DIR ${CMAKE_BINARY_DIR}/acados_vendor_ros2-prefix/src/ac
 # Source files
 set(ACADOS_PYTHON_INTERFACE_PATH none) # Python package after install, set below if package built
 
-# ament_cmake_python before 2.8 has no DEPENDS and creates the egg target at call time
+# ament_cmake_python before 2.8 has no DEPENDS and creates the egg target at call time.
+# Kilted ships 2.7. When Kilted support is removed, keep only the DEPENDS call.
 macro(install_acados_template_after_vendor_build)
   if(ament_cmake_python_VERSION VERSION_LESS 2.8)
     ament_python_install_package(
