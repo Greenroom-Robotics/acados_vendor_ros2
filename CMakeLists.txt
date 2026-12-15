@@ -9,7 +9,7 @@ option(FORCE_BUILD_VENDOR_PKG
   ON
 )
 option(BUILD_ACADOS_TEMPLATE
-  "Build and install the Python interface ('acados_template' package). Requires two consecutive builds to be effective!"
+  "Build and install the Python interface ('acados_template' package)."
   ON
 )
 
@@ -56,40 +56,26 @@ set(ACADOS_SOURCE_BUILD_DIR ${CMAKE_BINARY_DIR}/acados_vendor_ros2-prefix/src/ac
 # Source files
 set(ACADOS_PYTHON_INTERFACE_PATH none) # Python package after install, set below if package built
 
-# ament_cmake_python before 2.8 has no DEPENDS and creates the egg target at call time.
-# Kilted ships 2.7. When Kilted support is removed, keep only the DEPENDS call.
-macro(install_acados_template_after_vendor_build)
-  if(ament_cmake_python_VERSION VERSION_LESS 2.8)
-    ament_python_install_package(
-      acados_template
-      PACKAGE_DIR ${ACADOS_PYTHON_INTERFACE_PCK_DIR}
-    )
-    add_dependencies(ament_cmake_python_build_acados_template_egg acados_vendor_ros2)
-  else()
-    ament_python_install_package(
-      acados_template
-      PACKAGE_DIR ${ACADOS_PYTHON_INTERFACE_PCK_DIR}
-      DEPENDS acados_vendor_ros2
-    )
-  endif()
-endmacro()
-
 if(${BUILD_ACADOS_TEMPLATE})
-  set(ACADOS_PYTHON_INTERFACE_PCK_DIR "${ACADOS_SOURCE_BUILD_DIR}/interfaces/acados_template/acados_template")
+  set(ACADOS_PYTHON_INTERFACE_CLONE_DIR ${CMAKE_BINARY_DIR}/acados_python_interface_source)
+  set(ACADOS_PYTHON_INTERFACE_PCK_DIR "${ACADOS_PYTHON_INTERFACE_CLONE_DIR}/interfaces/acados_template/acados_template")
 
   if(NOT EXISTS "${ACADOS_PYTHON_INTERFACE_PCK_DIR}")
     message(STATUS "Cloning Acados source")
-    file(MAKE_DIRECTORY ${ACADOS_SOURCE_BUILD_DIR})
+    file(MAKE_DIRECTORY ${ACADOS_PYTHON_INTERFACE_CLONE_DIR})
     execute_process(COMMAND
-        git clone -c advice.detachedHead=false --quiet --recursive https://github.com/acados/acados.git -b v${ACADOS_VERSION} .
-      WORKING_DIRECTORY ${ACADOS_SOURCE_BUILD_DIR}
+        git clone -c advice.detachedHead=false --quiet --depth 1 https://github.com/acados/acados.git -b v${ACADOS_VERSION} .
+      WORKING_DIRECTORY ${ACADOS_PYTHON_INTERFACE_CLONE_DIR}
       RESULT_VARIABLE ACADOS_GIT_OUT
       OUTPUT_VARIABLE ACADOS_GIT_OUT)
   else()
-    message(STATUS "${ACADOS_SOURCE_BUILD_DIR} already exists")
+    message(STATUS "${ACADOS_PYTHON_INTERFACE_CLONE_DIR} already exists")
   endif()
 
-  install_acados_template_after_vendor_build()
+  ament_python_install_package(
+    acados_template
+    PACKAGE_DIR ${ACADOS_PYTHON_INTERFACE_PCK_DIR}
+  )
   set(ACADOS_PYTHON_INTERFACE_PATH ${CMAKE_INSTALL_PREFIX}/${PYTHON_INSTALL_DIR}/acados_template) # Python package after install
   message(
     STATUS
