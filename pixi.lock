@@ -63,7 +63,6 @@ environments:
       - conda: https://prefix.dev/conda-forge/linux-64/bullet-cpp-3.25-h3e4d06c_6.conda
       - conda: https://prefix.dev/conda-forge/linux-64/bzip2-1.0.8-hda65f42_10.conda
       - conda: https://prefix.dev/conda-forge/linux-64/c-ares-1.34.9-hebe6cf0_0.conda
-      - conda: https://prefix.dev/conda-forge/linux-64/c-compiler-1.0.0-h14c3975_0.tar.bz2
       - conda: https://prefix.dev/conda-forge/linux-64/cairo-1.18.6-h9f5ca07_3.conda
       - conda: https://prefix.dev/conda-forge/linux-64/casadi-3.7.2-py314hf31f26e_5.conda
       - conda: https://prefix.dev/conda-forge/linux-64/cffi-2.1.1-py314h8d76f0c_4.conda
@@ -532,7 +531,7 @@ environments:
       - conda: https://prefix.dev/robostack-lyrical/linux-64/ros2-urdfdom-headers-3.0.0-py314h02e3bbf_30.conda
       - conda: https://prefix.dev/robostack-lyrical/linux-64/ros2-yaml-cpp-vendor-9.2.1-np2py314h53a0733_30.conda
       - conda: https://prefix.dev/robostack-lyrical/linux-64/ros2-zstd-cmake-module-0.33.4-np2py314h53a0733_30.conda
-      - conda_source: acados_vendor_ros2[ad7e9cd5] @ .
+      - conda_source: acados_vendor_ros2[538cf2c7] @ .
       linux-aarch64:
       - conda: az://stgrcondachannel.blob.core.windows.net/general/linux-aarch64/ros2-action-msgs-2.4.5-np2py314hd5366fc_102.conda
       - conda: az://stgrcondachannel.blob.core.windows.net/general/linux-aarch64/ros2-builtin-interfaces-2.4.5-np2py314hd5366fc_102.conda
@@ -577,7 +576,6 @@ environments:
       - conda: https://prefix.dev/conda-forge/linux-aarch64/bullet-cpp-3.25-h03583c2_6.conda
       - conda: https://prefix.dev/conda-forge/linux-aarch64/bzip2-1.0.8-h4777abc_10.conda
       - conda: https://prefix.dev/conda-forge/linux-aarch64/c-ares-1.34.9-h29ee22c_0.conda
-      - conda: https://prefix.dev/conda-forge/linux-aarch64/c-compiler-2.0.0-h1f08cd5_1.conda
       - conda: https://prefix.dev/conda-forge/linux-aarch64/cairo-1.18.6-h3a60bb3_3.conda
       - conda: https://prefix.dev/conda-forge/linux-aarch64/casadi-3.7.2-py314h4f84613_5.conda
       - conda: https://prefix.dev/conda-forge/linux-aarch64/cffi-2.1.1-py314h65cb5ac_4.conda
@@ -1055,7 +1053,7 @@ environments:
       - conda: https://prefix.dev/robostack-lyrical/linux-aarch64/ros2-urdfdom-headers-3.0.0-py314he64b795_30.conda
       - conda: https://prefix.dev/robostack-lyrical/linux-aarch64/ros2-yaml-cpp-vendor-9.2.1-np2py314h36e155a_30.conda
       - conda: https://prefix.dev/robostack-lyrical/linux-aarch64/ros2-zstd-cmake-module-0.33.4-np2py314h36e155a_30.conda
-      - conda_source: acados_vendor_ros2[fe1f7f15] @ .
+      - conda_source: acados_vendor_ros2[98020318] @ .
 packages:
 - conda: az://stgrcondachannel.blob.core.windows.net/general/linux-64/ros2-action-msgs-2.4.5-np2py314hf11b1ed_102.conda
   subdir: linux-64
@@ -2482,16 +2480,6 @@ packages:
     - c-ares >=1.34.9,<2.0a0
   size: 233759
   timestamp: 1792507024648
-- conda: https://prefix.dev/conda-forge/linux-64/c-compiler-1.0.0-h14c3975_0.tar.bz2
-  sha256: f87a7ad26521ca2d8338964fae446552bf09128ff0d658c06c058332d3ae8bb0
-  md5: f88c53b5b5c66f8df955f183a9839388
-  depends:
-  - gcc_linux-64
-  - libgcc-ng >=7.3.0
-  license: BSD
-  run_exports: {}
-  size: 5338
-  timestamp: 1549898397583
 - conda: https://prefix.dev/conda-forge/linux-64/cairo-1.18.6-h9f5ca07_3.conda
   sha256: 1a9ea2b390d58834e6e34c5c849ffe4d9a81da0ed478e9040242622b8194ac3a
   md5: 4d4cdca6f182fee110fcf79e04acbfaf
@@ -5842,16 +5830,6 @@ packages:
     - c-ares >=1.34.9,<2.0a0
   size: 246798
   timestamp: 1792507030564
-- conda: https://prefix.dev/conda-forge/linux-aarch64/c-compiler-2.0.0-h1f08cd5_1.conda
-  sha256: 7c00d23b03267ae9c5978f1b90c77e9a0c22e3faa09dfa89e4d8ebdf5f804a4f
-  md5: b75d82f302fba19453dfd1793d8113fc
-  depends:
-  - gcc 15.*
-  license: BSD-3-Clause
-  license_family: BSD
-  run_exports: {}
-  size: 7299
-  timestamp: 1794466040986
 - conda: https://prefix.dev/conda-forge/linux-aarch64/cairo-1.18.6-h3a60bb3_3.conda
   sha256: 8e7a5fcb1e4900506df07f4b8e4fda9707298d8b090bbd84c6a9cda3773a2349
   md5: 9135aa295ab59d7425230de663c2ba54
@@ -18580,16 +18558,16 @@ packages:
   run_exports: {}
   size: 28904
   timestamp: 1792753715326
-- conda_source: acados_vendor_ros2[ad7e9cd5] @ .
+- conda_source: acados_vendor_ros2[538cf2c7] @ .
   variants:
     c_compiler_version: '15.2'
     cxx_compiler_version: '15.2'
     target_platform: linux-64
   depends:
-  - c-compiler
   - casadi
   - cmake
   - deprecated
+  - gcc
   - libgcc >=15
   - libgcc >=15
   - libstdcxx >=15
@@ -18771,16 +18749,16 @@ packages:
   - conda: https://prefix.dev/robostack-lyrical/linux-64/ros2-ament-package-0.18.3-np2py314h53a0733_30.conda
   - conda: https://prefix.dev/robostack-lyrical/linux-64/ros2-distro-mutex-0.22.0-lyrical_30.conda
   - conda: https://prefix.dev/robostack-lyrical/linux-64/ros2-ros-workspace-1.0.3-np2py314h53a0733_30.conda
-- conda_source: acados_vendor_ros2[fe1f7f15] @ .
+- conda_source: acados_vendor_ros2[98020318] @ .
   variants:
     c_compiler_version: '15.2'
     cxx_compiler_version: '15.2'
     target_platform: linux-aarch64
   depends:
-  - c-compiler
   - casadi
   - cmake
   - deprecated
+  - gcc
   - libgcc >=15
   - libgcc >=15
   - libstdcxx >=15

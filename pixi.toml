@@ -37,7 +37,7 @@ scipy           = "*"
 casadi          = "*"
 make            = "*"
 cmake           = "*"
-c-compiler      = "*"
+gcc             = "*"
 matplotlib-base = "*"
 deprecated      = "*"
 
