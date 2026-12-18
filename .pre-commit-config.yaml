@@ -146,3 +146,7 @@ repos:
       - id: codespell
         args: ['--write-changes']
         exclude: CHANGELOG\.rst|(\.(svg|pyc)$|(^|/)pixi\.lock$)
+  - repo: https://github.com/greenroom-robotics/gremlin-lints
+    rev: v0.1.0
+    hooks:
+      - id: no-ros-distro-pixi-deps
