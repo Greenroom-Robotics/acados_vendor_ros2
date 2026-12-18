@@ -52,7 +52,7 @@ version = "*"
 [package.build.config]
 mode         = "pixi-native"
 build-type   = "ament_cmake"
-build-number = 2
+build-number = 3
 
 [package.extra-dependencies.test]
 ros2-dev-tools-meta                    = "*"
